@@ -1,0 +1,5 @@
+
+const cards=[...document.querySelectorAll('.art-card')],box=document.querySelector('#lightbox'),img=box.querySelector('img'),title=box.querySelector('figcaption b'),caption=box.querySelector('figcaption span');let current=0;
+function show(i){current=(i+cards.length)%cards.length;const c=cards[current];img.src=c.dataset.full;img.alt=c.dataset.title;title.textContent=c.dataset.title;caption.textContent=c.dataset.caption;box.classList.add('open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function close(){box.classList.remove('open');box.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+cards.forEach((c,i)=>c.addEventListener('click',()=>show(i)));box.querySelector('.close').addEventListener('click',close);box.querySelector('.prev').addEventListener('click',()=>show(current-1));box.querySelector('.next').addEventListener('click',()=>show(current+1));box.addEventListener('click',e=>{if(e.target===box)close()});document.addEventListener('keydown',e=>{if(!box.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});
